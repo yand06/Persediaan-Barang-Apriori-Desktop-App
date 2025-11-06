@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="780" pageHeight="842" columnWidth="740" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="fda187b0-fa29-441f-a9a6-6faa19b951a3">
+	<property name="ireport.zoom" value="1.5394743546921206"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="logoPath" class="java.awt.Image"/>
+	<queryString>
+		<![CDATA[SELECT 
+    a.id,
+    a.id_barang_1,
+    sb1.nama_barang AS nama_barang_1,
+    a.id_barang_2,
+    sb2.nama_barang AS nama_barang_2,
+    a.id_barang_3,
+    sb3.nama_barang AS nama_barang_3,
+    a.support,
+    a.confidence,
+    a.tanggal_analisa
+FROM 
+    apriori_3_itemset a
+JOIN 
+    stock_barang sb1 ON a.id_barang_1 = sb1.id
+JOIN 
+    stock_barang sb2 ON a.id_barang_2 = sb2.id
+JOIN 
+    stock_barang sb3 ON a.id_barang_3 = sb3.id;]]>
+	</queryString>
+	<field name="id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_barang_1" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nama_barang_1" class="java.lang.String"/>
+	<field name="id_barang_2" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nama_barang_2" class="java.lang.String"/>
+	<field name="id_barang_3" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nama_barang_3" class="java.lang.String"/>
+	<field name="support" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="confidence" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tanggal_analisa" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<variable name="rowNum" class="java.lang.Integer" calculation="System"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="100" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="297f6d5f-917f-4551-b6d3-91eeb017b818" x="124" y="0" width="506" height="25"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PT Garasi Creasindo Indonesia]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="297f6d5f-917f-4551-b6d3-91eeb017b818" x="124" y="25" width="506" height="22"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Gg. H. Karim, Jl. Bhakti Abri, Kec. Tapos, Kota Depok, Jawa Barat 16455]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="297f6d5f-917f-4551-b6d3-91eeb017b818" x="124" y="47" width="506" height="22"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Telp : (021) 22965234 / Whatsapp : 08122006004]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="297f6d5f-917f-4551-b6d3-91eeb017b818" x="124" y="69" width="506" height="22"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Email : sales@gcreasindo.com]]></text>
+			</staticText>
+			<image hAlign="Center" vAlign="Middle">
+				<reportElement uuid="4aa35e2b-43f3-4e78-9c69-c9c210660622" x="0" y="0" width="138" height="91"/>
+				<imageExpression><![CDATA[$P{logoPath}]]></imageExpression>
+			</image>
+			<line>
+				<reportElement uuid="1f623a9d-331a-482d-8070-a2363858c500" x="0" y="94" width="740" height="1"/>
+			</line>
+			<line>
+				<reportElement uuid="1f623a9d-331a-482d-8070-a2363858c500" x="0" y="97" width="740" height="1"/>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="45" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="297f6d5f-917f-4551-b6d3-91eeb017b818" x="0" y="0" width="740" height="45"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Laporan Hasil Analisa Apriori 3 Itemset]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="69c2d72c-dc5c-4548-b05b-b7d6dfffac58" mode="Opaque" x="31" y="0" width="109" height="30" backcolor="#B7DDF9"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tanggal Analisa]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="f75d1f8b-c82f-4cd8-b97a-c1e29cca0351" mode="Opaque" x="140" y="0" width="130" height="30" backcolor="#B7DDF9"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nama Barang 1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b09e8d4c-dfdd-4e0a-b26c-6bf064148dba" mode="Opaque" x="270" y="0" width="130" height="30" backcolor="#B7DDF9"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nama Barang 2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="b09c3a23-e9d7-4323-9447-bfd98889acaf" mode="Opaque" x="400" y="0" width="130" height="30" backcolor="#B7DDF9"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nama Barang 3]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a2221be7-1a44-4c0a-b356-95b7f931ecfc" mode="Opaque" x="530" y="0" width="100" height="30" backcolor="#B7DDF9"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Support Count]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d269032b-fcb5-4e5c-89a9-d6e897d6b2c0" mode="Opaque" x="0" y="0" width="31" height="30" backcolor="#B7DDF9"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a2221be7-1a44-4c0a-b356-95b7f931ecfc" mode="Opaque" x="630" y="0" width="110" height="30" backcolor="#B7DDF9"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Confidence Count]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement uuid="d0dc6222-6a31-45dc-ad3d-9a51a65f7eee" x="31" y="0" width="109" height="30"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", new java.util.Locale("id", "ID")).format($F{tanggal_analisa})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="8a8d1f49-7e83-47e9-b5ce-404626aaa1fb" x="140" y="0" width="130" height="30"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama_barang_1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="352129e2-de22-44f8-8b43-7dc8d2502743" x="270" y="0" width="130" height="30"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama_barang_2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="a58268af-0898-417b-b8f7-eb7193ab3f7b" x="400" y="0" width="130" height="30"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama_barang_3}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="a9dc17b1-1112-44d0-945f-241c11933bcc" x="530" y="0" width="100" height="30"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(String.valueOf(Math.round($F{support})) + "%")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="7b0f36ab-e8bf-4d46-9e9b-4a521ceb3cc9" x="0" y="0" width="31" height="30"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="a9dc17b1-1112-44d0-945f-241c11933bcc" x="630" y="0" width="110" height="30"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[(String.valueOf(Math.round($F{confidence})) + "%")]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="150" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="d332e51f-7229-4b69-a328-69f5a30ebcf8" x="484" y="116" width="146" height="15"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<text><![CDATA[Syaiful Anwar]]></text>
+			</staticText>
+			<textField>
+				<reportElement uuid="d3b08a0c-8b32-4a45-8d07-111251e132d9" x="522" y="26" width="108" height="15"/>
+				<textElement textAlignment="Left">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.text.SimpleDateFormat("EEEE, dd MMMM yyyy", new java.util.Locale("id", "ID")).format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement uuid="d332e51f-7229-4b69-a328-69f5a30ebcf8" x="484" y="40" width="146" height="15"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<text><![CDATA[Mengetahui]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d332e51f-7229-4b69-a328-69f5a30ebcf8" x="484" y="130" width="146" height="15"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<text><![CDATA[Owner]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="d332e51f-7229-4b69-a328-69f5a30ebcf8" x="484" y="26" width="38" height="15"/>
+				<textElement textAlignment="Right">
+					<font fontName="Times New Roman" size="12"/>
+				</textElement>
+				<text><![CDATA[Depok, ]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>
